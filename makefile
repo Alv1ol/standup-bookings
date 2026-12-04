@@ -4,10 +4,10 @@ export
 export PROJECT_ROOT = ${shell pwd}
 
 up:
-	docker compose up --build -d
+	@docker compose up --build -d
 
 down:
-	docker compose down
+	@docker compose down
 
 cleanup:
 	@read -p "Очистить все volume файлы окружения? Опастность утраты данных. [y/N]: " ans; \
@@ -19,7 +19,7 @@ cleanup:
 	fi
 
 check:
-	docker compose ps -a
+	@docker compose ps -a
 
 migrate-up:
 	@make migrate-action action=up
@@ -28,4 +28,4 @@ migrate-down:
 	@make migrate-action action=down
 
 go-version:
-	docker run --rm -it golang:1.27.4-alpine3.24 go version
+	@docker run --rm -it golang:1.27.4-alpine3.24 go version
